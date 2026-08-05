@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queen - Search Jobs</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+
+    <!-- Header  Section-->
+
+    <header>
+        <div id="navbar" class="obj-width">
+            <a href="index.html"><img class="logo" src="images\pngwing.com.png" alt="Queen Logo"></a>
+
+            <ul id="menu">
+                <li><a class="home" href="index.html">Home</a></li>
+                <li><a class="browseJobs" href="#">Browse Jobs</a></li>
+                <li><a class="contact" href="#">Contact</a></li>
+                <li id="auth-nav">
+                    <a href="login.html">
+                        <button id="w-btn">join</button>
+                    </a>
+                </li>
+            </ul>
+
+            <i id="bar" class="bx bx-menu"></i>
+        </div>
+    </header>
+
+
+    <!-- Hero  Section-->
+
+    <section class="hero">
+        <div class="hero-box obj-width">
+            <div class="h-left">
+                <h1>find the perfect freelance services for your business</h1>
+                <p>work with talented people at the most affordable price to get the most out of your time and cost</p>
+
+                <div class="search">
+                    <input type="text" id="search-input" placeholder="search your jobs">
+                    <a id="g-btn" class="search-trigger" href="#">search</a>
+                </div>
+            </div>
+
+            <div class="h-right">
+                <img src="images/web-search.webp" alt="hero image">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Features  Section-->
+
+    <section class="features sec-space obj-width">
+        <h2> Need somthing done? </h2>
+        <p>Most viewed and all-time top-selling services</p>
+
+        <div class="fe-box">
+            <div>
+                <img src="images/fe 1.png" alt="feature image">
+                <h3>Post a job</h3>
+                <p>It's free and easy to post a job. Simply fill in a title, description.</p>
+            </div>
+
+            <div>
+                <img src="images/fe 2.png" alt="feature image">
+                <h3>Choose a freelancers</h3>
+                <p>It's free and easy to choose a freelancer. Simply fill in a title, description.</p>
+            </div>
+
+            <div>
+                <img src="images/fe 3.png" alt="feature image">
+                <h3>Pay safely</h3>
+                <p>Easy payment process.</p>
+            </div>
+
+            <div>
+                <img src="images/fe 4.png" alt="feature image">
+                <h3>We're here to help</h3>
+                <p>let me know if you need any assistance.</p>
+            </div>
+
+
+        </div>
+    </section>
+
+
+    <!-- Job Listing  Section-->
+
+    <section class="jobs sec-space obj-width">
+        <h2>Jobs in demand</h2>
+        <p>Most viewed and all-time top selling services</p>
+
+        <ul class="job-id">
+            <li data-target="all" class="active">Recent jobs</li>
+            <li data-target="freelancer">Freelancer</li>
+            <li data-target="fullTime">Full Time</li>
+            <li data-target="partTime">Part Time</li>
+        </ul>
+
+        <div class="jobs-container">
+            <li data-item="fulltime" class="jList">
+                <img src="images/google.png" alt="job image">
+                <h3>Web Developer</h3>
+                <p>$900-$1200/m</p>
+                <span id="key">Full Time</span>
+            </li>
+            <li data-item="freelancer" class="jList">
+                <img src="images/uber.png" alt="job image">
+                <h3>Freelancer</h3>
+                <p>$900-$1200/m</p>
+                <span id="key">Freelancer</span>
+            </li>
+            <li data-item="partTime" class="jList">
+                <img src="images/linkedin.png" alt="job image">
+                <h3>Business Associate</h3>
+                <p>$900-$1200/m</p>
+                <span id="key">Part Time</span>
+            </li>
+            <li data-item="fullTime" class="jList">
+                <img src="images/facebook.png" alt="job image">
+                <h3>Digital Marketing</h3>
+                <p>$900-$1200/m</p>
+                <span id="key">Full Time</span>
+            </li>
+            <li data-item="partTime" class="jList">
+                <img src="images/yahoo.png" alt="job image">
+                <h3>User Experience</h3>
+                <p>$900-$1200/m</p>
+                <span id="key">Part Time</span>
+            </li>
+        </div>
+    </section>
+
+
+    <!-- Brand  Section-->
+
+    <section class="trust sec-space obj-width">
+        <h2>Trusted by the world's best</h2>
+        <p>Most viewed and all-time top=selling services</p>
+
+        <div class="t-box">
+            <img src="images/t1.png" alt="brand image1">
+            <img src="images/t2.png" alt="brand image2">
+            <img src="images/t3.png" alt="brand image3">
+            <img src="images/t4.png" alt="brand image4">
+            <img src="images/t5.png" alt="brand image5">
+            <img src="images/t6.png" alt="brand image6">
+        </div>
+    </section>
+
+    <!-- Team  Section-->
+
+    <section class="team sec-space obj-width">
+        <h2>Higest rated freelancers</h2>
+        <p>Most viewed and all-time top=selling services</p>
+
+        <div class="team-container">
+            <div class="f1-box">
+                <img src="images/fl-1.png" alt="freelancer image">
+                <h3>Alicia</h3>
+                <div class="skill">
+                    <span id="key">HTML</span>
+                    <span id="key">CSS</span>
+                    <span id="key">JS</span>
+                </div>
+
+                <a href="alicia.html" target="_blank" id="g-btn">View Profile</a>
+            </div>
+
+            <div class="f1-box">
+                <img src="images/fl-2.png" alt="freelancer image">
+                <h3>Alina padda</h3>
+                <div class="skill">
+                    <span id="key">HTML</span>
+                    <span id="key">CSS</span>
+                    <span id="key">JS</span>
+                </div>
+
+                <a href="alinaPadda.html" target="_blank" id="g-btn">View Profile</a>
+            </div>
+
+            <div class="f1-box">
+                <img src="images/fl-3.png" alt="freelancer image">
+                <h3>John Doe</h3>
+                <div class="skill">
+                    <span id="key">HTML</span>
+                    <span id="key">CSS</span>
+                    <span id="key">JS</span>
+                </div>
+
+                <a href="jhonDeo.html" target="_blank" id="g-btn">View Profile</a>
+            </div>
+
+            <div class="f1-box">
+                <img src="images/fl-4.png" alt="freelancer image">
+                <h3>Breeni</h3>
+                <div class="skill">
+                    <span id="key">HTML</span>
+                    <span id="key">CSS</span>
+                    <span id="key">JS</span>
+                </div>
+
+                <a href="breeni.html" target="_blank" id="g-btn">View Profile</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer  Section-->
+
+    <footer class="footer">
+        <p>© 2026 Queen | All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="toggle.js"></script>
+</body>
+
+</html>

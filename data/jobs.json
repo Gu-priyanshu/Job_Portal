@@ -1,0 +1,57 @@
+[
+  {
+    "id": "1780994801444",
+    "title": "Senior Node.js Developer",
+    "company": "Google",
+    "salary": "$1500-$2000/m",
+    "type": "fullTime",
+    "logo": "images/google.png",
+    "postedBy": "tester",
+    "createdAt": "2026-06-09T08:46:41.444Z"
+  },
+  {
+    "id": "1",
+    "title": "Web Developer",
+    "company": "Google",
+    "salary": "$900-$1200/m",
+    "type": "fullTime",
+    "logo": "images/google.png",
+    "createdAt": "2026-06-09T08:42:25.169Z"
+  },
+  {
+    "id": "2",
+    "title": "Freelancer",
+    "company": "Uber",
+    "salary": "$900-$1200/m",
+    "type": "freelancer",
+    "logo": "images/uber.png",
+    "createdAt": "2026-06-09T08:42:25.171Z"
+  },
+  {
+    "id": "3",
+    "title": "Business Associate",
+    "company": "LinkedIn",
+    "salary": "$900-$1200/m",
+    "type": "partTime",
+    "logo": "images/linkedin.png",
+    "createdAt": "2026-06-09T08:42:25.171Z"
+  },
+  {
+    "id": "4",
+    "title": "Digital Marketing",
+    "company": "Facebook",
+    "salary": "$900-$1200/m",
+    "type": "fullTime",
+    "logo": "images/facebook.png",
+    "createdAt": "2026-06-09T08:42:25.171Z"
+  },
+  {
+    "id": "5",
+    "title": "User Experience",
+    "company": "Yahoo",
+    "salary": "$900-$1200/m",
+    "type": "partTime",
+    "logo": "images/yahoo.png",
+    "createdAt": "2026-06-09T08:42:25.171Z"
+  }
+]

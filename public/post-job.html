@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a New Job - Queen</title>
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .form-box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 15px;
+      width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: #333;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      color: #555;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: #007bff;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #1f4a40;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      transition: 0.3s;
+      margin-top: 20px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #133029;
+    }
+
+    .footer-link {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .footer-link a {
+      color: #1f4a40;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-link a:hover {
+      text-decoration: underline;
+    }
+
+    #message {
+      margin-bottom: 15px;
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    /* Unauthorized state */
+    .unauth-card {
+      text-align: center;
+      display: none;
+    }
+    .unauth-card h3 {
+      color: #dc3545;
+      margin-bottom: 15px;
+    }
+    .unauth-card button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    
+    <!-- Unauthorized Message Block -->
+    <div id="unauth-view" class="unauth-card">
+      <h3>Access Denied</h3>
+      <p>You must be logged in to post a job posting.</p>
+      <button onclick="window.location.href='login.html'">Go to Login</button>
+    </div>
+
+    <!-- Active Posting Form -->
+    <div id="form-view">
+      <h2>Post a New Job</h2>
+      <div id="message"></div>
+      
+      <form id="jobForm">
+        <label for="title">Job Title</label>
+        <input type="text" id="title" placeholder="e.g. Senior Frontend Engineer" required>
+
+        <label for="company">Company Name</label>
+        <input type="text" id="company" placeholder="e.g. Google, Stripe" required>
+
+        <label for="salary">Monthly Salary Range</label>
+        <input type="text" id="salary" placeholder="e.g. $900-$1200/m" required>
+
+        <label for="type">Job Category</label>
+        <select id="type" required>
+          <option value="fullTime">Full Time</option>
+          <option value="partTime">Part Time</option>
+          <option value="freelancer">Freelancer</option>
+        </select>
+
+        <label for="logo">Company Icon/Logo</label>
+        <select id="logo">
+          <option value="images/google.png">Google Icon</option>
+          <option value="images/uber.png">Uber Icon</option>
+          <option value="images/linkedin.png">LinkedIn Icon</option>
+          <option value="images/facebook.png">Facebook Icon</option>
+          <option value="images/yahoo.png">Yahoo Icon</option>
+        </select>
+
+        <input type="submit" value="Submit Listing">
+      </form>
+
+      <div class="footer-link">
+        <a href="index.html">← Back to home</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const token = localStorage.getItem('token');
+      const unauthView = document.getElementById('unauth-view');
+      const formView = document.getElementById('form-view');
+
+      if (!token) {
+        unauthView.style.display = 'block';
+        formView.style.display = 'none';
+        return;
+      }
+
+      const jobForm = document.getElementById('jobForm');
+      const messageDiv = document.getElementById('message');
+
+      jobForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        messageDiv.style.display = 'none';
+
+        const title = document.getElementById('title').value;
+        const company = document.getElementById('company').value;
+        const salary = document.getElementById('salary').value;
+        const type = document.getElementById('type').value;
+        const logo = document.getElementById('logo').value;
+
+        try {
+          const response = await fetch('/api/jobs', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ title, company, salary, type, logo })
+          });
+
+          const data = await response.json();
+
+          if (data.success) {
+            messageDiv.style.display = 'block';
+            messageDiv.style.backgroundColor = '#d4edda';
+            messageDiv.style.color = '#155724';
+            messageDiv.innerText = 'Job posted successfully! Redirecting...';
+
+            setTimeout(() => {
+              window.location.href = 'index.html';
+            }, 1500);
+          } else {
+            messageDiv.style.display = 'block';
+            messageDiv.style.backgroundColor = '#f8d7da';
+            messageDiv.style.color = '#721c24';
+            messageDiv.innerText = data.message || 'Failed to post job';
+          }
+        } catch (error) {
+          console.error('Error posting job:', error);
+          messageDiv.style.display = 'block';
+          messageDiv.style.backgroundColor = '#f8d7da';
+          messageDiv.style.color = '#721c24';
+          messageDiv.innerText = 'Network error. Please try again.';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
